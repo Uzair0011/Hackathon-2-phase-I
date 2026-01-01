@@ -1,0 +1,44 @@
+# Feature Specification: Mark Task Complete/Incomplete
+# Part of "The Evolution of Todo" - Phase 1: Todo In-Memory Python Console App
+
+feature_name: "Mark Task Complete/Incomplete"
+version: "1.0.0"
+description: |
+  Allows users to toggle the completion status of a task by providing its unique ID.
+
+acceptance_criteria:
+  - User provides a task ID to toggle completion status
+  - System toggles the completion status if the task exists
+  - System shows success message upon successful toggle
+  - System shows appropriate error message if task doesn't exist
+  - Task completion status is switched from current to opposite state
+
+inputs:
+  task_id:
+    type: integer
+    required: true
+    validation:
+      - must be a positive integer
+      - must correspond to an existing task in the list
+
+outputs:
+  success_message: "Task with ID {id} marked as {status}"
+  status_values: "complete" or "incomplete" based on new state
+  failure_message: "Error: Task with ID {id} does not exist"
+
+error_cases:
+  - Non-existent ID: "Error: Task with ID {id} does not exist"
+  - Invalid ID format: "Error: Invalid task ID format"
+  - Non-integer input: "Error: Task ID must be a number"
+
+edge_cases:
+  - Toggle from incomplete to complete
+  - Toggle from complete to incomplete
+  - Attempting to mark task in empty list
+  - Marking a task that was just added
+
+implementation_notes:
+  - Search through the task list to find the task with matching ID
+  - Toggle the 'completed' field from true to false or false to true
+  - Update the task in place in the list
+  - Return appropriate success message with new status

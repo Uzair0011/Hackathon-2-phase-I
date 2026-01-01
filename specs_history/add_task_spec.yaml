@@ -1,0 +1,49 @@
+# Feature Specification: Add Task
+# Part of "The Evolution of Todo" - Phase 1: Todo In-Memory Python Console App
+
+feature_name: "Add Task"
+version: "1.0.0"
+description: |
+  Allows users to add a new task to the in-memory todo list with a unique ID, title, description, and initial incomplete status.
+
+acceptance_criteria:
+  - User can input a title and description for a new task
+  - System assigns a unique sequential ID to the new task
+  - Task is stored in memory with completed status set to false
+  - Success message is displayed upon successful addition
+  - Appropriate error handling for empty inputs
+
+inputs:
+  title:
+    type: string
+    required: true
+    validation:
+      - must not be empty or whitespace only
+      - maximum length: 255 characters
+  description:
+    type: string
+    required: false
+    validation:
+      - maximum length: 1000 characters
+
+outputs:
+  success_message: "Task added successfully with ID: {id}"
+  task_object:
+    id: integer (auto-assigned unique sequential ID)
+    title: string
+    description: string
+    completed: boolean (false by default)
+
+error_cases:
+  - Empty title: "Error: Title cannot be empty"
+  - Title too long: "Error: Title exceeds maximum length of 255 characters"
+
+edge_cases:
+  - Title with only whitespace should be treated as empty
+  - Description can be empty or omitted
+  - Sequential ID assignment continues from highest existing ID + 1
+
+implementation_notes:
+  - Store tasks in a list of dictionaries
+  - Task format: {"id": int, "title": str, "description": str, "completed": bool}
+  - Use max ID + 1 for new task ID assignment

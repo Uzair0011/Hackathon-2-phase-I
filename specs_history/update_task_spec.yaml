@@ -1,0 +1,54 @@
+# Feature Specification: Update Task
+# Part of "The Evolution of Todo" - Phase 1: Todo In-Memory Python Console App
+
+feature_name: "Update Task"
+version: "1.0.0"
+description: |
+  Allows users to update the title and/or description of an existing task by providing its unique ID.
+
+acceptance_criteria:
+  - User provides a task ID and new title and/or description
+  - System updates the task if it exists in the list
+  - System shows success message upon successful update
+  - System shows appropriate error message if task doesn't exist
+  - Only specified fields are updated, others remain unchanged
+
+inputs:
+  task_id:
+    type: integer
+    required: true
+    validation:
+      - must be a positive integer
+      - must correspond to an existing task in the list
+  new_title:
+    type: string
+    required: false
+    validation:
+      - if provided, must not be empty or whitespace only
+      - maximum length: 255 characters
+  new_description:
+    type: string
+    required: false
+    validation:
+      - maximum length: 1000 characters
+
+outputs:
+  success_message: "Task with ID {id} updated successfully"
+  failure_message: "Error: Task with ID {id} does not exist"
+
+error_cases:
+  - Non-existent ID: "Error: Task with ID {id} does not exist"
+  - Invalid ID format: "Error: Invalid task ID format"
+  - Empty new title: "Error: Title cannot be empty"
+  - Title too long: "Error: Title exceeds maximum length of 255 characters"
+
+edge_cases:
+  - Updating only the title (description unchanged)
+  - Updating only the description (title unchanged)
+  - Updating both title and description
+  - Attempting update with empty string for title
+
+implementation_notes:
+  - Search through the task list to find the task with matching ID
+  - Update only the fields that are provided in the input
+  - Preserve other fields of the task (ID, completion status)

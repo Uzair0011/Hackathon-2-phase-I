@@ -1,0 +1,47 @@
+# Feature Specification: View Task List
+# Part of "The Evolution of Todo" - Phase 1: Todo In-Memory Python Console App
+
+feature_name: "View Task List"
+version: "1.0.0"
+description: |
+  Displays all tasks in the in-memory todo list with their ID, title, description, and completion status.
+
+acceptance_criteria:
+  - All tasks in the list are displayed with required information
+  - Each task shows ID, title, description, and completion status
+  - Completion status is shown as "[ ]" for incomplete and "[x]" for complete
+  - Appropriate message is shown if the list is empty
+  - Tasks are displayed in a readable format
+
+inputs: none
+
+outputs:
+  task_format: |
+    ID: {id}
+    Title: {title}
+    Description: {description}
+    Status: {status}
+    ---
+  empty_list_message: "No tasks in the list."
+  success_message: "Showing all tasks:"
+
+display_format:
+  - Header: "Current Tasks:"
+  - Task format: "[{status}] ID: {id} - {title} - {description}"
+  - Status symbols: "[ ]" for incomplete, "[x]" for complete
+  - Separator: "---" between tasks
+
+error_cases:
+  - No errors expected for this operation
+
+edge_cases:
+  - Empty task list: display appropriate empty message
+  - Single task in list
+  - Tasks with empty descriptions
+  - Long titles or descriptions that may require formatting
+
+implementation_notes:
+  - Iterate through the task list and format each task for display
+  - Use consistent formatting for all tasks
+  - Handle empty list case separately
+  - Format status as "[ ]" for false and "[x]" for true

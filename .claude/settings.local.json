@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -1d specs/[0-9]+-todo-console-app)",
+      "Bash(mcp run --help:*)",
+      "Bash(git add .)",
+      "Bash(git rm --cached repo_clone)",
+      "Bash(git rm -f --cached repo_clone)",
+      "Bash(rm -rf repo_clone)"
+    ]
+  }
+}

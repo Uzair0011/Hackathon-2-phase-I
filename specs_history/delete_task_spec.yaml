@@ -1,0 +1,41 @@
+# Feature Specification: Delete Task
+# Part of "The Evolution of Todo" - Phase 1: Todo In-Memory Python Console App
+
+feature_name: "Delete Task"
+version: "1.0.0"
+description: |
+  Allows users to remove a task from the in-memory todo list by providing its unique ID.
+
+acceptance_criteria:
+  - User provides a task ID to delete
+  - System removes the task if it exists in the list
+  - System shows success message upon successful deletion
+  - System shows appropriate error message if task doesn't exist
+  - Remaining tasks retain their original IDs
+
+inputs:
+  task_id:
+    type: integer
+    required: true
+    validation:
+      - must be a positive integer
+      - must correspond to an existing task in the list
+
+outputs:
+  success_message: "Task with ID {id} deleted successfully"
+  failure_message: "Error: Task with ID {id} does not exist"
+
+error_cases:
+  - Non-existent ID: "Error: Task with ID {id} does not exist"
+  - Invalid ID format: "Error: Invalid task ID format"
+  - Non-integer input: "Error: Task ID must be a number"
+
+edge_cases:
+  - Attempting to delete from an empty list
+  - Deleting the last remaining task
+  - ID that exists but is entered as string instead of number
+
+implementation_notes:
+  - Search through the task list to find the task with matching ID
+  - Remove the task dictionary from the list if found
+  - Preserve IDs of remaining tasks (don't reassign IDs)
